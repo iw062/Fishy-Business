@@ -64,14 +64,5 @@ INSERT INTO fishproducts (id, name, price, priceunit, stock, type) VALUES
 ('Goldfish Crackers', 2.99, 'each', 41, 'filet', 'images/goldfishcracker.jpg')
 ON DUPLICATE KEY UPDATE name=VALUES(name), price=VALUES(price), stock=VALUES(stock);
 
-CREATE TABLE Users (
-    UserID INT AUTO_INCREMENT PRIMARY KEY,
-    Username VARCHAR(50) NOT NULL UNIQUE,
-    Password VARCHAR(255) NOT NULL,
-    IsAdmin BOOLEAN NOT NULL DEFAULT FALSE
-);
 
-INSERT INTO Users (Username, PasswordHash, IsAdmin)
-VALUES
-('admin', 'adminpass', TRUE);
 
