@@ -4,12 +4,21 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+
 $navLinks = [
     "Home" => "MainPage.php",
     "Store" => "FishProducts.php",
-    "About Us" => "AboutUs.php",
-    "Contact" => "contact.php"
+    "Contact" => "contact.php",
+    //"Employee Dashboard" => "EmployeeDashboard.php"
 ];
+
+if (isset($_SESSION['user_id']) && in_array($_SESSION['role'] ?? '', ['employee', 'admin'])) {
+    $navLinks["Employee Dashboard"] = "EmployeeDashboard.php";
+}
+
+if (isset($_SESSION['user_id']) && ($_SESSION['role'] ?? '') === 'admin') {
+    $navLinks["Admin Dashboard"] = "user.php";
+}
 
 $currentPage = basename($_SERVER['SCRIPT_NAME']);
 $loggedIn = isset($_SESSION['user_id']);
@@ -34,14 +43,12 @@ if (isset($_SESSION['cart']) && is_array($_SESSION['cart'])) {
 
         <div class="header-actions">
             <?php if ($loggedIn): ?>
-                <a href="account.php">My Account</a>
+                <a href="Account.php">My Account</a>
             <?php else: ?>
                 <a href="login.php">Log In</a>
             <?php endif; ?>
 
-            <a href="cart.php">
-                🛒 Cart (<?php echo $cartCount; ?>)
-            </a>
+            
         </div>
     </div>
 </header>
@@ -56,8 +63,16 @@ if (isset($_SESSION['cart']) && is_array($_SESSION['cart'])) {
         <?php endforeach; ?>
     </div>
 
-    <?php if (!in_array($currentPage, ['cart.php', 'checkout.php'])): ?>
-        <form class="search-form" action="FishProducts.php" method="GET">
+<?php if (!in_array($currentPage, [
+    'cart.php',
+    'checkout.php',
+    'FishProducts.php',
+    'EmployeeDashboard.php',
+    'AddProduct.php',
+    'ModifyProduct.php',
+    'RemoveProduct.php'
+])): ?>
+        <form class="search-form" action="search.php" method="GET">
             <input type="text"
                    name="search"
                    placeholder="Search for fish, products, or supplies..."
