@@ -1,5 +1,5 @@
-CREATE DATABASE IF NOT EXISTS rz890;
-USE rz890;
+CREATE DATABASE IF NOT EXISTS groupC;
+USE groupC;
 
 CREATE TABLE IF NOT EXISTS fishproducts (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS fishproducts (
     imagename VARCHAR(100)
 );
 
-INSERT INTO fishproducts (id, name, price, priceunit, stock, type) VALUES
+
+INSERT INTO fishproducts (name, price, priceunit, stock, type, imagename) VALUES
 ('Cod', 12.99, 'per pound', 32, 'dead', 'images/cod.jpg'),	
 ('Smallmouth Bass', 9.99, 'per pound', 30, 'dead', 'images/smallmouth.jpg'),
 ('Largemouth Bass', 11.99, 'per pound', 27, 'dead', 'images/largemouth.jpg'),
@@ -32,7 +33,7 @@ INSERT INTO fishproducts (id, name, price, priceunit, stock, type) VALUES
 ('Moray Eel', 89.99, 'each', 9, 'alive', 'images/moray.jpg'),
 ('Pufferfish', 49.99, 'each', 11, 'dead', 'images/puffer.jpg'),
 ('Magikarp', 500.00, 'each', 5, 'alive', 'images/magikarp.jpg'),
-('Fishpicable Me', 31.99, 6, 'each', 'alive', 'images/minion.png'),
+('Fishpicable Me', 31.99, 'each', 6, 'alive', 'images/minion.png'),
 ('Blobfish', 99.99, 'each', 12, 'alive', 'images/blobfish.jpg'),
 ('Spiny Lumpsucker', 39.99, 'each', 14, 'alive', 'images/spiny.jpg'),
 ('Rainbow Trout', 11.99, 'per pound', 28, 'dead', 'images/rainbow.jpg'),
@@ -64,5 +65,44 @@ INSERT INTO fishproducts (id, name, price, priceunit, stock, type) VALUES
 ('Goldfish Crackers', 2.99, 'each', 41, 'filet', 'images/goldfishcracker.jpg')
 ON DUPLICATE KEY UPDATE name=VALUES(name), price=VALUES(price), stock=VALUES(stock);
 
+CREATE TABLE Users (
+    UserID INT AUTO_INCREMENT PRIMARY KEY,
+    Username VARCHAR(50) NOT NULL UNIQUE,
+    Password VARCHAR(255) NOT NULL,
+    IsAdmin BOOLEAN NOT NULL DEFAULT FALSE
+);
 
+INSERT INTO Users (Username, Password, IsAdmin)
+VALUES
+('admin', 'adminpass', TRUE);
 
+ALTER TABLE Users
+ADD COLUMN role VARCHAR(20) NOT NULL DEFAULT 'customer';
+
+USE groupC;
+
+SELECT username, role FROM users;
+
+UPDATE users
+SET role = 'employee'
+WHERE username = 'iw062';
+
+SELECT username, role FROM users
+WHERE username = 'iw062';
+
+ALTER TABLE fishproducts
+ADD COLUMN weight INT NOT NULL DEFAULT 1
+AFTER priceunit;
+
+DESCRIBE fishproducts;
+SELECT * FROM fishproducts;
+
+USE groupC;
+
+UPDATE users
+SET role = 'admin'
+WHERE username = 'iw062';
+
+SELECT username, role
+FROM users
+WHERE username = 'iw062';
