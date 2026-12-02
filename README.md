@@ -32,7 +32,8 @@
 
 ## Project Documentation
 [Website Page Designs](page_designs.md) <br>
-[Database Table Designs](db_tables.md)
+[Database Table Designs](db_tables.md) <br>
+[Group Project Files](Group%20Project%20Files)
 
 ## Color Palette:
 - **Primary:** Ocean Blue (#245F96)
