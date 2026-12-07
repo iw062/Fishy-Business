@@ -1,3 +1,4 @@
+
 <?php
 // Fishy Business Login Page
 
@@ -5,6 +6,9 @@ session_start();
 require __DIR__ . '/db.php';
 
 $message = '';
+
+// Retrieve the remembered username
+$rememberedUsername = $_COOKIE['remember_username'] ?? '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
@@ -23,6 +27,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['user_id'] = $row['user_id'];
         $_SESSION['username'] = $row['username'];
         $_SESSION['role'] = $row['role'];
+
+        // Remember username cookie
+        if (isset($_POST['remember'])) {
+            setcookie("remember_username", $row['username'], time() + (86400 * 30), "/");
+        } else {
+            setcookie("remember_username", "", time() - 3600, "/");
+        }
+
+        mysqli_stmt_close($stmt);
 
         if ($row['role'] === 'employee') {
             header('Location: EmployeeDashboard.php');
@@ -70,12 +83,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <label for="username">Username</label>
                 <input type="text" id="username"
                        name="username" required
-                       placeholder="Enter your username">
+                       placeholder="Enter your username"
+                       value="<?= htmlspecialchars($rememberedUsername, ENT_QUOTES, 'UTF-8') ?>">
 
                 <label for="password">Password</label>
                 <input type="password" id="password"
                        name="password" required
                        placeholder="Enter your password">
+
+                <label style="display: flex; align-items: center; gap: 8px; margin: 10px 0;">
+                    <input type="checkbox" name="remember"
+                           style="width: auto; margin: 0;"
+                           <?= $rememberedUsername !== '' ? 'checked' : '' ?>>
+                    Remember Username
+                </label>
 
                 <button type="submit">Login</button>
             </form>
